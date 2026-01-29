@@ -22,12 +22,34 @@ public class StringCalculator
             {
                 var delimiterSection = numbers.Substring(2, firstNewline - 2);
 
-                // Check if delimiter is in bracket format //[delimiter]
-                if (delimiterSection.StartsWith("[") && delimiterSection.EndsWith("]"))
+                // Check if delimiter is in bracket format //[delimiter] or //[del1][del2]...
+                if (delimiterSection.Contains("["))
                 {
-                    // Extract delimiter from brackets
-                    var customDelimiter = delimiterSection.Substring(1, delimiterSection.Length - 2);
-                    delimiters = new[] { customDelimiter };
+                    // Extract all delimiters from brackets
+                    var customDelimiters = new List<string>();
+                    var i = 0;
+                    while (i < delimiterSection.Length)
+                    {
+                        if (delimiterSection[i] == '[')
+                        {
+                            var closingBracket = delimiterSection.IndexOf(']', i);
+                            if (closingBracket > i + 1)
+                            {
+                                var delimiter = delimiterSection.Substring(i + 1, closingBracket - i - 1);
+                                customDelimiters.Add(delimiter);
+                                i = closingBracket + 1;
+                            }
+                            else
+                            {
+                                i++;
+                            }
+                        }
+                        else
+                        {
+                            i++;
+                        }
+                    }
+                    delimiters = customDelimiters.ToArray();
                 }
                 else
                 {

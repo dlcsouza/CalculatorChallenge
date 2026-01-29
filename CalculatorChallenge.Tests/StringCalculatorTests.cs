@@ -209,4 +209,30 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(6, result);
     }
+
+    [Fact]
+    public void Add_MultipleCustomDelimiters_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//[*][!!][r9r]\n11r9r22*hh*33!!44");
+
+        // Assert
+        Assert.Equal(110, result);
+    }
+
+    [Fact]
+    public void Add_TwoCustomDelimiters_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//[*][%]\n1*2%3");
+
+        // Assert
+        Assert.Equal(6, result);
+    }
 }
