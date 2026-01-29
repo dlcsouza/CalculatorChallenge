@@ -37,10 +37,10 @@ public class StringCalculatorTests
         var calculator = new StringCalculator();
 
         // Act
-        var result = calculator.Add("1,5000");
+        var result = calculator.Add("1,999");
 
         // Assert
-        Assert.Equal(5001, result);
+        Assert.Equal(1000, result);
     }
 
     [Fact]
@@ -130,5 +130,31 @@ public class StringCalculatorTests
 
         // Assert
         Assert.Equal(6, result);
+    }
+
+    [Fact]
+    public void Add_NumberGreaterThan1000_TreatsAsZero()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("2,1001,6");
+
+        // Assert
+        Assert.Equal(8, result);
+    }
+
+    [Fact]
+    public void Add_Number1000_IsValid()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("2,1000,6");
+
+        // Assert
+        Assert.Equal(1008, result);
     }
 }

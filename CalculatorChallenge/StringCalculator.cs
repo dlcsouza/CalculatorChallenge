@@ -28,8 +28,8 @@ public class StringCalculator
             throw new ArgumentException($"Negatives not allowed: {negativesList}");
         }
 
-        // Sum all numbers
-        return parsedNumbers.Sum();
+        // Sum all numbers (ignoring values > 1000)
+        return parsedNumbers.Where(n => n <= 1000).Sum();
     }
 
     private int ParseNumber(string input)
