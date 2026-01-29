@@ -94,4 +94,30 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(78, result);
     }
+
+    [Fact]
+    public void Add_NewlineDelimiter_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("1\n2\n3");
+
+        // Assert
+        Assert.Equal(6, result);
+    }
+
+    [Fact]
+    public void Add_MixedDelimiters_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("1\n2,3");
+
+        // Assert
+        Assert.Equal(6, result);
+    }
 }

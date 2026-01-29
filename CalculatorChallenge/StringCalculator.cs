@@ -10,8 +10,8 @@ public class StringCalculator
             return 0;
         }
 
-        // Split by comma
-        var parts = numbers.Split(',');
+        // Split by comma and newline
+        var parts = numbers.Split(new[] { ',', '\n' }, StringSplitOptions.None);
 
         // Parse and sum
         int sum = 0;
