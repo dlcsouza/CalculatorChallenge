@@ -10,8 +10,24 @@ public class StringCalculator
             return 0;
         }
 
-        // Split by comma and newline
-        var parts = numbers.Split(new[] { ',', '\n' }, StringSplitOptions.None);
+        // Check for custom delimiter
+        char[] delimiters = { ',', '\n' };
+        string numberString = numbers;
+
+        if (numbers.StartsWith("//"))
+        {
+            // Extract custom delimiter and numbers
+            var firstNewline = numbers.IndexOf('\n');
+            if (firstNewline > 2)
+            {
+                var customDelimiter = numbers[2]; // Character after "//"
+                delimiters = new[] { customDelimiter };
+                numberString = numbers.Substring(firstNewline + 1);
+            }
+        }
+
+        // Split by delimiters
+        var parts = numberString.Split(delimiters, StringSplitOptions.None);
 
         // Parse all numbers
         var parsedNumbers = new List<int>();

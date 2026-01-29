@@ -157,4 +157,30 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(1008, result);
     }
+
+    [Fact]
+    public void Add_CustomSingleCharDelimiter_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//#\n2#5");
+
+        // Assert
+        Assert.Equal(7, result);
+    }
+
+    [Fact]
+    public void Add_CustomSingleCharDelimiterWithInvalidNumber_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//,\n2,ff,100");
+
+        // Assert
+        Assert.Equal(102, result);
+    }
 }
