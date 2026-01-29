@@ -44,16 +44,27 @@ public class StringCalculatorTests
     }
 
     [Fact]
-    public void Add_TwoNumbersWithNegative_ReturnsSum()
+    public void Add_NegativeNumber_ThrowsException()
     {
         // Arrange
         var calculator = new StringCalculator();
 
-        // Act
-        var result = calculator.Add("4,-3");
+        // Act & Assert
+        var exception = Assert.Throws<ArgumentException>(() => calculator.Add("4,-3"));
+        Assert.Contains("Negatives not allowed: -3", exception.Message);
+    }
 
-        // Assert
-        Assert.Equal(1, result);
+    [Fact]
+    public void Add_MultipleNegativeNumbers_ThrowsExceptionWithAllNegatives()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act & Assert
+        var exception = Assert.Throws<ArgumentException>(() => calculator.Add("-1,2,-3,-5"));
+        Assert.Contains("-1", exception.Message);
+        Assert.Contains("-3", exception.Message);
+        Assert.Contains("-5", exception.Message);
     }
 
     [Fact]

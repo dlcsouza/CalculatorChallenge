@@ -13,14 +13,23 @@ public class StringCalculator
         // Split by comma and newline
         var parts = numbers.Split(new[] { ',', '\n' }, StringSplitOptions.None);
 
-        // Parse and sum
-        int sum = 0;
+        // Parse all numbers
+        var parsedNumbers = new List<int>();
         foreach (var part in parts)
         {
-            sum += ParseNumber(part);
+            parsedNumbers.Add(ParseNumber(part));
         }
 
-        return sum;
+        // Check for negative numbers
+        var negatives = parsedNumbers.Where(n => n < 0).ToList();
+        if (negatives.Any())
+        {
+            var negativesList = string.Join(", ", negatives);
+            throw new ArgumentException($"Negatives not allowed: {negativesList}");
+        }
+
+        // Sum all numbers
+        return parsedNumbers.Sum();
     }
 
     private int ParseNumber(string input)
