@@ -83,13 +83,15 @@ public class StringCalculatorTests
     }
 
     [Fact]
-    public void Add_MoreThanTwoNumbers_ThrowsException()
+    public void Add_MultipleNumbers_ReturnsSum()
     {
         // Arrange
         var calculator = new StringCalculator();
 
-        // Act & Assert
-        var exception = Assert.Throws<ArgumentException>(() => calculator.Add("1,2,3"));
-        Assert.Contains("maximum of 2 numbers", exception.Message);
+        // Act
+        var result = calculator.Add("1,2,3,4,5,6,7,8,9,10,11,12");
+
+        // Assert
+        Assert.Equal(78, result);
     }
 }

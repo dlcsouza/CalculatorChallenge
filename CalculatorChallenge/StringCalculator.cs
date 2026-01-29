@@ -13,12 +13,6 @@ public class StringCalculator
         // Split by comma
         var parts = numbers.Split(',');
 
-        // Check maximum constraint
-        if (parts.Length > 2)
-        {
-            throw new ArgumentException("A maximum of 2 numbers are supported");
-        }
-
         // Parse and sum
         int sum = 0;
         foreach (var part in parts)
