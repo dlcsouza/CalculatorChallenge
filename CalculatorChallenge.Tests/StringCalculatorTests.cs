@@ -183,4 +183,30 @@ public class StringCalculatorTests
         // Assert
         Assert.Equal(102, result);
     }
+
+    [Fact]
+    public void Add_CustomMultiCharDelimiter_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//[***]\n11***22***33");
+
+        // Assert
+        Assert.Equal(66, result);
+    }
+
+    [Fact]
+    public void Add_CustomLongDelimiter_ReturnsSum()
+    {
+        // Arrange
+        var calculator = new StringCalculator();
+
+        // Act
+        var result = calculator.Add("//[abc]\n1abc2abc3");
+
+        // Assert
+        Assert.Equal(6, result);
+    }
 }

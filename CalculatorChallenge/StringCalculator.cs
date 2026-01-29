@@ -11,7 +11,7 @@ public class StringCalculator
         }
 
         // Check for custom delimiter
-        char[] delimiters = { ',', '\n' };
+        string[] delimiters = { ",", "\n" };
         string numberString = numbers;
 
         if (numbers.StartsWith("//"))
@@ -20,8 +20,21 @@ public class StringCalculator
             var firstNewline = numbers.IndexOf('\n');
             if (firstNewline > 2)
             {
-                var customDelimiter = numbers[2]; // Character after "//"
-                delimiters = new[] { customDelimiter };
+                var delimiterSection = numbers.Substring(2, firstNewline - 2);
+
+                // Check if delimiter is in bracket format //[delimiter]
+                if (delimiterSection.StartsWith("[") && delimiterSection.EndsWith("]"))
+                {
+                    // Extract delimiter from brackets
+                    var customDelimiter = delimiterSection.Substring(1, delimiterSection.Length - 2);
+                    delimiters = new[] { customDelimiter };
+                }
+                else
+                {
+                    // Single character delimiter
+                    delimiters = new[] { delimiterSection };
+                }
+
                 numberString = numbers.Substring(firstNewline + 1);
             }
         }
